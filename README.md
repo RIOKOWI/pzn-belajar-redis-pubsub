@@ -74,7 +74,7 @@ contoh :
 
 ```
 <!-- terminal 1 -->
-127.0.0.1:6379> subscribe chat notification
+127.0.0.1:6379> subscribe chat notification <!-- subscribe/listen 2 channel -->
 1) "subscribe"
 2) "chat"
 3) (integer) 1
@@ -86,10 +86,27 @@ Reading messages... (press Ctrl-C to quit or any key to type command)
 
 ```
 <!-- terminal 2 -->
-error) ERR unknown command 'subscrbe', with args beginning with: 'chat' 
-127.0.0.1:6379> subscribe chat
+127.0.0.1:6379> subscribe chat <!-- subscribe/listen 1 channel -->
 1) "subscribe"
 2) "chat"
 3) (integer) 1
 
 ```
+
+---
+
+
+# Publisher
+## Publisher
+- Setelah menjalankan Subscriber, kita bisa membuat Publisher untuk mengirim data ke channel
+- Untuk mendapatkan daftar channel yang ada, kita bisa menggunakan perintah PUBSUB CHANNELS
+- Untuk mengirim data ke channel, kita bisa menggunakan perintah PUBLISH
+- [https://redis.io/commands/?group=pubsub](https://redis.io/commands/?group=pubsub)
+
+contoh :
+
+```
+```
+
+
+---
