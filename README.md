@@ -47,3 +47,17 @@
 
 
 ---
+
+
+# Channel
+## Channel
+- Channel adalah key yang digunakan untuk mengirim dan menerima data di PubSub
+- Publisher (pengirim data) akan mengirim data ke channel
+- Subscriber (penerima data) akan menerima data dari channel
+- Kita bisa membuat banyak nama channel di Redis PubSub
+
+## Diagram : Channel
+[https://docs.google.com/presentation/d/1EC36KqBaC1G1G464XB5uGFvPYD2XlpFW8pICWnixogQ/edit?slide=id.g2840c59c0eb_0_341#slide=id.g2840c59c0eb_0_341](https://docs.google.com/presentation/d/1EC36KqBaC1G1G464XB5uGFvPYD2XlpFW8pICWnixogQ/edit?slide=id.g2840c59c0eb_0_341#slide=id.g2840c59c0eb_0_341)
+
+
+---
