@@ -149,3 +149,19 @@ Reading messages... (press Ctrl-C to quit or any key to type command)
 
 
 ---
+
+
+# Limitation
+
+## Delivery Semantics
+- Redis PubSub mengirim data menggunakan at-most-once semantic, artinya paling banyak satu kali
+- Jika misal Subscriber tidak mampu menangani data dengan baik, misal terjadi error. Maka Redis PubSub tidak akan bisa mengirimkan ulang data nya, datanya sudah hilang selamanya
+- Oleh karena itu, jika aplikasi yang kita buat tidak ingin sampai kehilangan data, atau ingin bisa melakukan pembacaan data ulang, maka disarankan menggunakan Redis Streams
+
+
+## Broadcast
+- Redis PubSub menggunakan sistem broadcast dalam mengirim data ke Subscriber, artinya tidak peduli berapa banyak Subscriber, maka semua Subscriber akan menerima data yang sama
+- Jika ternyata Subscriber adalah aplikasi yang sama, sehingga kita tidak ingin menerima data yang sama, maka hal ini tidak bisa dilakukan di Redis PubSub
+- Untuk menangani hal ini, disarankan menggunakan Consumer Group di Redis Streams
+
+---
