@@ -70,3 +70,26 @@
 - Untuk menghentikan Subscriber, kita bisa menggunakan perintah UNSUBSCRIBE
 - [https://redis.io/commands/?group=pubsub](https://redis.io/commands/?group=pubsub)
 
+contoh :
+
+```
+<!-- terminal 1 -->
+127.0.0.1:6379> subscribe chat notification
+1) "subscribe"
+2) "chat"
+3) (integer) 1
+1) "subscribe"
+2) "notification"
+3) (integer) 2
+Reading messages... (press Ctrl-C to quit or any key to type command)
+```
+
+```
+<!-- terminal 2 -->
+error) ERR unknown command 'subscrbe', with args beginning with: 'chat' 
+127.0.0.1:6379> subscribe chat
+1) "subscribe"
+2) "chat"
+3) (integer) 1
+
+```
