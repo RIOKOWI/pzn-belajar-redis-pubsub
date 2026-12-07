@@ -106,6 +106,45 @@ Reading messages... (press Ctrl-C to quit or any key to type command)
 contoh :
 
 ```
+<!-- publisher -->
+127.0.0.1:6379> publish chat "halo bob"
+(integer) 1
+127.0.0.1:6379> publish chat "halo bob"
+(integer) 2
+127.0.0.1:6379> publish notification "ada sms"
+(integer) 1
+127.0.0.1:6379>
+```
+```
+<!-- consumer chat -->
+127.0.0.1:6379> subscribe chat
+1) "subscribe"
+2) "chat"
+3) (integer) 1
+1) "message"
+2) "chat"
+3) "halo bob"
+1) "message"
+2) "chat"
+3) "halo bob"
+Reading messages... (press Ctrl-C to quit or any key to type command)
+```
+```
+<!-- consumer chat notification -->
+127.0.0.1:6379> subscribe chat notification
+1) "subscribe"
+2) "chat"
+3) (integer) 1
+1) "subscribe"
+2) "notification"
+3) (integer) 2
+1) "message"
+2) "chat"
+3) "halo bob"
+1) "message"
+2) "notification"
+3) "ada sms"
+Reading messages... (press Ctrl-C to quit or any key to type command)
 ```
 
 
