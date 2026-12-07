@@ -26,3 +26,24 @@
 [https://docs.google.com/presentation/d/1EC36KqBaC1G1G464XB5uGFvPYD2XlpFW8pICWnixogQ/edit?slide=id.g2840c59c0eb_0_303#slide=id.g2840c59c0eb_0_303](https://docs.google.com/presentation/d/1EC36KqBaC1G1G464XB5uGFvPYD2XlpFW8pICWnixogQ/edit?slide=id.g2840c59c0eb_0_303#slide=id.g2840c59c0eb_0_303)
 
 ---
+
+
+# Redis PubSub
+## Redis PubSub
+- Redis PubSub adalah salah satu fitur di Redis yang bisa digunakan untuk implementasi integrasi menggunakan messaging menggunakan teknik Publish Subscribe
+- Cara kerja Redis PubSub sedikit berbeda dengan aplikasi PubSub pada umumnya, dimana Redis hanya akan mengirim data di PubSub ketika terdapat Consumer/Subscriber
+- Jika tidak ada Consumer/Publisher, maka Redis tidak akan mengirimkan data apapun, dan secara otomatis datanya akan hilang
+- Oleh karena itu, jangan gunakan Redis PubSub sebagai media penyimpanan atau untuk antrian
+
+## Diagram : Redis PubSub (1)
+[https://docs.google.com/presentation/d/1EC36KqBaC1G1G464XB5uGFvPYD2XlpFW8pICWnixogQ/edit?slide=id.g2840c59c0eb_0_324#slide=id.g2840c59c0eb_0_324](https://docs.google.com/presentation/d/1EC36KqBaC1G1G464XB5uGFvPYD2XlpFW8pICWnixogQ/edit?slide=id.g2840c59c0eb_0_324#slide=id.g2840c59c0eb_0_324)
+
+## Diagram : Redis PubSub (2)
+[https://docs.google.com/presentation/d/1EC36KqBaC1G1G464XB5uGFvPYD2XlpFW8pICWnixogQ/edit?slide=id.g2840c59c0eb_0_331#slide=id.g2840c59c0eb_0_331](https://docs.google.com/presentation/d/1EC36KqBaC1G1G464XB5uGFvPYD2XlpFW8pICWnixogQ/edit?slide=id.g2840c59c0eb_0_331#slide=id.g2840c59c0eb_0_331)
+
+## Database Scoping
+- Fitur Redis PubSub tidak seperti Struktur Data, dimana dalam Struktur Data, scope/lokasi data terdapat dalam database
+- Sedangkan dalam Redis PubSub, ini tidak terikat dengan database, oleh karena itu jika kita mengirim data dari database 0, lalu menerima data di database 7, hal ini bisa dilakukan
+
+
+---
